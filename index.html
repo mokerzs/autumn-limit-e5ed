@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>武汉公交安全管理平台</title>
     <link rel="stylesheet" href="https://unpkg.com/element-plus/dist/index.css">
+    <link rel="stylesheet" href="robot/styles/robot-common.css">
     <style>
         html, body, #app {
             width: 100%;
@@ -182,154 +183,6 @@
             color: #f56c6c;
             border: 1px solid #fde2e2;
         }
-        
-        .card-header {
-            font-weight: 600;
-            font-size: 16px;
-            color: #303133;
-        }
-        
-        .status-display, .mode-display {
-            text-align: center;
-            padding: 20px 0;
-        }
-        
-        .battery-display {
-            padding: 10px 0;
-        }
-        
-        .data-item {
-            text-align: center;
-            padding: 20px 0;
-            background: #f5f7fa;
-            border-radius: 8px;
-        }
-        
-        .data-label {
-            font-size: 14px;
-            color: #909399;
-            margin-bottom: 8px;
-        }
-        
-        .data-value {
-            font-size: 24px;
-            font-weight: 600;
-            color: #303133;
-        }
-        
-        .health-indicators {
-            padding: 10px 0;
-        }
-        
-        .health-score {
-            margin-bottom: 15px;
-            font-size: 16px;
-        }
-        
-        .health-score .score-value {
-            font-size: 28px;
-            font-weight: 600;
-        }
-        
-        .health-issues {
-            font-size: 14px;
-        }
-        
-        .stat-card {
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-        
-        .stat-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important;
-        }
-        
-        .stat-card .stat-value {
-            font-size: 32px;
-            font-weight: 700;
-            text-align: center;
-            margin-bottom: 8px;
-        }
-        
-        .stat-card .stat-label {
-            font-size: 14px;
-            color: #606266;
-            text-align: center;
-        }
-        
-        .video-container {
-            position: relative;
-            background: #000;
-            border-radius: 8px;
-            overflow: hidden;
-        }
-        
-        .video-placeholder {
-            height: 400px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-        }
-        
-        .video-icon {
-            margin-bottom: 20px;
-        }
-        
-        .video-text {
-            color: #909399;
-            font-size: 16px;
-        }
-        
-        .video-controls {
-            position: absolute;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-        
-        .device-info-bar {
-            padding: 10px 0;
-            font-size: 14px;
-            color: #606266;
-        }
-        
-        .alarm-item {
-            display: flex;
-            align-items: flex-start;
-            padding: 12px 0;
-            border-bottom: 1px solid #f0f0f0;
-        }
-        
-        .alarm-item:last-child {
-            border-bottom: none;
-        }
-        
-        .alarm-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            margin-top: 6px;
-            margin-right: 12px;
-            flex-shrink: 0;
-        }
-        
-        .alarm-content {
-            flex: 1;
-        }
-        
-        .alarm-title {
-            font-size: 14px;
-            color: #303133;
-            margin-bottom: 4px;
-        }
-        
-        .alarm-time {
-            font-size: 12px;
-            color: #909399;
-        }
     </style>
 </head>
 <body>
@@ -343,7 +196,6 @@
                     </div>
                 </div>
                 <div class="header-right">
-                    
                     <div class="user-info">
                         <img src="assets/images/DyQlbUUhKCq0AAAAAElFTkSuQmCC.png" class="user-avatar" alt="用户头像">
                         <span class="user-name">金海星（陈xx）</span>
@@ -355,11 +207,11 @@
                 <aside class="sidebar">
                     <el-menu
                         :default-active="activeMenu"
-                        :default-openeds="['site']"
+                        :default-openeds="['site', 'robot']"
                         background-color="#fff"
                         text-color="#303133"
                         active-text-color="#409EFF"
-                        router
+                        @select="handleMenuSelect"
                     >
                         <el-sub-menu index="risk">
                             <template #title>
@@ -424,9 +276,9 @@
                             <el-menu-item index="/urgent-plan">应急预案管理</el-menu-item>
                         </el-sub-menu>
                         
-                        <el-sub-menu index="robot" :default-openeds="['robot']">
+                        <el-sub-menu index="robot">
                             <template #title>
-                                <img src="assets/images/DyQlbUUhKCq0AAAAAElFTkSuQmCC.png" class="menu-icon">
+                                <img src="assets/images/svg-1775883925602-68y1je8yk.svg" class="menu-icon">
                                 <span>机器狗巡检</span>
                             </template>
                             <el-menu-item index="/robot-health">机器狗健康状态监测</el-menu-item>
@@ -591,7 +443,7 @@
                                         <span>状态历史（最近24小时）</span>
                                     </div>
                                 </template>
-                                <div class="chart-placeholder" style="height: 300px; display: flex; align-items: center; justify-content: center; background: #f5f7fa; border-radius: 4px;">
+                                <div class="chart-placeholder">
                                     <span style="color: #909399;">电量变化曲线图</span>
                                 </div>
                             </el-card>
@@ -759,7 +611,7 @@
                                         <span>电量概览</span>
                                     </div>
                                 </template>
-                                <div class="chart-placeholder" style="height: 200px; display: flex; align-items: center; justify-content: center; background: #f5f7fa; border-radius: 4px;">
+                                <div class="chart-placeholder" style="height: 200px;">
                                     <span style="color: #909399;">电量分布饼图</span>
                                 </div>
                             </el-card>
@@ -796,7 +648,7 @@
                                                     </el-tag>
                                                 </template>
                                             </el-table-column>
-                                            <el-table-column prop="remainTime" label="剩余续航" width="100" align="center">
+                                            <el-table-column label="剩余续航" width="100" align="center">
                                                 <template #default="{ row }">
                                                     {{ Math.round(row.battery * 1.2) }}分钟
                                                 </template>
@@ -1019,457 +871,55 @@
                         </div>
                     </div>
                 </main>
-                
-                <el-dialog
-                    v-model="showCreateTask"
-                    title="创建巡检任务"
-                    width="500px"
-                >
-                    <el-form :model="createTaskForm" label-width="80px">
-                        <el-form-item label="任务名称">
-                            <el-input v-model="createTaskForm.name" placeholder="请输入任务名称"></el-input>
-                        </el-form-item>
-                        <el-form-item label="执行设备">
-                            <el-select v-model="createTaskForm.deviceId" placeholder="请选择设备" style="width: 100%;">
-                                <el-option 
-                                    v-for="device in robotDevices" 
-                                    :key="device.id" 
-                                    :label="device.name" 
-                                    :value="device.id"
-                                ></el-option>
-                            </el-select>
-                        </el-form-item>
-                        <el-form-item label="巡检区域">
-                            <el-input v-model="createTaskForm.area" placeholder="请输入巡检区域"></el-input>
-                        </el-form-item>
-                        <el-form-item label="计划时间">
-                            <el-date-picker
-                                v-model="createTaskForm.planTime"
-                                type="datetime"
-                                placeholder="选择日期时间"
-                                style="width: 100%;"
-                            ></el-date-picker>
-                        </el-form-item>
-                    </el-form>
-                    <template #footer>
-                        <el-button @click="showCreateTask = false">取消</el-button>
-                        <el-button type="primary" @click="submitCreateTask">确定</el-button>
-                    </template>
-                </el-dialog>
             </div>
         </div>
+        
+        <el-dialog
+            v-model="showCreateTask"
+            title="创建巡检任务"
+            width="500px"
+        >
+            <el-form :model="createTaskForm" label-width="80px">
+                <el-form-item label="任务名称">
+                    <el-input v-model="createTaskForm.name" placeholder="请输入任务名称"></el-input>
+                </el-form-item>
+                <el-form-item label="执行设备">
+                    <el-select v-model="createTaskForm.deviceId" placeholder="请选择设备" style="width: 100%;">
+                        <el-option 
+                            v-for="device in robotDevices" 
+                            :key="device.id" 
+                            :label="device.name" 
+                            :value="device.id"
+                        ></el-option>
+                    </el-select>
+                </el-form-item>
+                <el-form-item label="巡检区域">
+                    <el-input v-model="createTaskForm.area" placeholder="请输入巡检区域"></el-input>
+                </el-form-item>
+                <el-form-item label="计划时间">
+                    <el-date-picker
+                        v-model="createTaskForm.planTime"
+                        type="datetime"
+                        placeholder="选择日期时间"
+                        style="width: 100%;"
+                    ></el-date-picker>
+                </el-form-item>
+            </el-form>
+            <template #footer>
+                <el-button @click="showCreateTask = false">取消</el-button>
+                <el-button type="primary" @click="submitCreateTask">确定</el-button>
+            </template>
+        </el-dialog>
     </div>
     
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
     <script src="https://unpkg.com/element-plus"></script>
     <script src="https://unpkg.com/@element-plus/icons-vue"></script>
+    <script src="robot/scripts/robot-data.js"></script>
+    <script src="robot/scripts/robot-utils.js"></script>
+    <script src="robot/scripts/robot-controller.js"></script>
     <script>
-        const { createApp, ref, reactive, computed, watch } = Vue;
-        const { RefreshRight, Plus, VideoCamera, ZoomIn, FullScreen, Camera } = ElementPlusIconsVue;
-        
-        const app = createApp({
-            setup() {
-                const toggleValue = ref(false);
-                const activeMenu = ref('/robot-health');
-                
-                const pageTitleMap = {
-                    '/robot-health': '机器狗健康状态监测',
-                    '/robot-list': '设备列表管理',
-                    '/robot-video': '实时视频查看',
-                    '/robot-battery': '电量上报与告警',
-                    '/robot-task': '巡检任务管理',
-                    '/site-record': '场所安全管理台账'
-                };
-                
-                const currentPageTitle = computed(() => {
-                    return pageTitleMap[activeMenu.value] || '机器狗巡检';
-                });
-                
-                const robotDevices = ref([
-                    {
-                        id: 1,
-                        name: '机器狗01',
-                        status: 'online',
-                        battery: 75,
-                        lastOnline: '2024-05-20 10:30:00',
-                        version: 'v1.2',
-                        voltage: 24.5,
-                        temperature: 32,
-                        speed: 0.8,
-                        pitch: 2.3,
-                        roll: 1.5,
-                        yaw: 45.2,
-                        healthScore: 92,
-                        charging: false
-                    },
-                    {
-                        id: 2,
-                        name: '机器狗02',
-                        status: 'offline',
-                        battery: 20,
-                        lastOnline: '2024-05-19 18:00:00',
-                        version: 'v1.1',
-                        voltage: 22.1,
-                        temperature: 28,
-                        speed: 0,
-                        pitch: 0,
-                        roll: 0,
-                        yaw: 0,
-                        healthScore: 65,
-                        charging: false
-                    },
-                    {
-                        id: 3,
-                        name: '机器狗03',
-                        status: 'online',
-                        battery: 45,
-                        lastOnline: '2024-05-20 10:25:00',
-                        version: 'v1.2',
-                        voltage: 23.8,
-                        temperature: 30,
-                        speed: 0.5,
-                        pitch: 1.2,
-                        roll: 0.8,
-                        yaw: 90.5,
-                        healthScore: 85,
-                        charging: true
-                    },
-                    {
-                        id: 4,
-                        name: '机器狗04',
-                        status: 'online',
-                        battery: 95,
-                        lastOnline: '2024-05-20 10:28:00',
-                        version: 'v1.3',
-                        voltage: 25.2,
-                        temperature: 29,
-                        speed: 0,
-                        pitch: 0.5,
-                        roll: 0.3,
-                        yaw: 180.0,
-                        healthScore: 96,
-                        charging: false
-                    },
-                    {
-                        id: 5,
-                        name: '机器狗05',
-                        status: 'online',
-                        battery: 60,
-                        lastOnline: '2024-05-20 10:29:00',
-                        version: 'v1.2',
-                        voltage: 24.0,
-                        temperature: 31,
-                        speed: 0.6,
-                        pitch: 1.8,
-                        roll: 1.0,
-                        yaw: 270.3,
-                        healthScore: 88,
-                        charging: false
-                    }
-                ]);
-                
-                const selectedDevice = ref(1);
-                const currentDevice = computed(() => {
-                    return robotDevices.value.find(d => d.id === selectedDevice.value) || robotDevices.value[0];
-                });
-                
-                const videoDeviceId = ref(1);
-                const currentVideoDevice = computed(() => {
-                    return robotDevices.value.find(d => d.id === videoDeviceId.value) || robotDevices.value[0];
-                });
-                
-                const onlineCount = computed(() => robotDevices.value.filter(d => d.status === 'online').length);
-                const offlineCount = computed(() => robotDevices.value.filter(d => d.status === 'offline').length);
-                
-                const listFilter = reactive({
-                    status: '',
-                    search: ''
-                });
-                
-                const filteredRobotList = computed(() => {
-                    return robotDevices.value.filter(device => {
-                        const statusMatch = !listFilter.status || device.status === listFilter.status;
-                        const searchMatch = !listFilter.search || device.name.includes(listFilter.search);
-                        return statusMatch && searchMatch;
-                    });
-                });
-                
-                const listCurrentPage = ref(1);
-                const listPageSize = ref(10);
-                const listTotal = computed(() => filteredRobotList.value.length);
-                
-                const latestAlarms = ref([
-                    { id: 1, deviceName: '机器狗02', type: 'lowBattery', time: '10:30', status: 'pending' },
-                    { id: 2, deviceName: '机器狗03', type: 'chargingError', time: '09:15', status: 'pending' },
-                    { id: 3, deviceName: '机器狗02', type: 'lowBattery', time: '昨天 18:00', status: 'processing' },
-                    { id: 4, deviceName: '机器狗05', type: 'lowBattery', time: '昨天 15:30', status: 'completed' },
-                    { id: 5, deviceName: '机器狗01', type: 'chargingError', time: '昨天 12:00', status: 'completed' }
-                ]);
-                
-                const alarmList = ref([
-                    { id: 1, time: '2024-05-20 10:30:00', deviceName: '机器狗02', type: 'lowBattery', status: 'pending' },
-                    { id: 2, time: '2024-05-20 09:15:00', deviceName: '机器狗03', type: 'chargingError', status: 'pending' },
-                    { id: 3, time: '2024-05-19 18:00:00', deviceName: '机器狗02', type: 'lowBattery', status: 'processing' },
-                    { id: 4, time: '2024-05-19 15:30:00', deviceName: '机器狗05', type: 'lowBattery', status: 'completed' }
-                ]);
-                
-                const taskList = ref([
-                    { id: 1, name: '场站巡检01', deviceName: '机器狗01', status: 'running', planTime: '2024-05-20 10:00:00', progress: 60 },
-                    { id: 2, name: '场站巡检02', deviceName: '机器狗04', status: 'pending', planTime: '2024-05-20 11:00:00', progress: 0 },
-                    { id: 3, name: '夜间巡逻', deviceName: '机器狗03', status: 'completed', planTime: '2024-05-20 00:00:00', progress: 100 },
-                    { id: 4, name: '设备检查', deviceName: '机器狗05', status: 'pending', planTime: '2024-05-20 14:00:00', progress: 0 }
-                ]);
-                
-                const taskFilter = reactive({
-                    status: '',
-                    date: null
-                });
-                
-                const showCreateTask = ref(false);
-                const createTaskForm = reactive({
-                    name: '',
-                    deviceId: null,
-                    area: '',
-                    planTime: null
-                });
-                
-                const filterForm = reactive({
-                    area: '',
-                    type: '',
-                    level: ''
-                });
-                
-                const tableData = ref([
-                    {
-                        id: 1,
-                        name: '汉口火车站公交枢纽站',
-                        area: '江汉区',
-                        type: '枢纽站',
-                        manager: '张三',
-                        phone: '13800138001',
-                        level: '安全',
-                        checkDate: '2024-05-20',
-                        status: '正常'
-                    },
-                    {
-                        id: 2,
-                        name: '武昌火车站公交枢纽站',
-                        area: '武昌区',
-                        type: '枢纽站',
-                        manager: '李四',
-                        phone: '13800138002',
-                        level: '一般',
-                        checkDate: '2024-05-19',
-                        status: '正常'
-                    },
-                    {
-                        id: 3,
-                        name: '武汉火车站公交枢纽站',
-                        area: '洪山区',
-                        type: '枢纽站',
-                        manager: '王五',
-                        phone: '13800138003',
-                        level: '危险',
-                        checkDate: '2024-05-18',
-                        status: '需整改'
-                    }
-                ]);
-                
-                const currentPage = ref(1);
-                const pageSize = ref(20);
-                const total = ref(37);
-                
-                const getBatteryColor = (percentage) => {
-                    if (percentage > 60) return '#67C23A';
-                    if (percentage > 30) return '#E6A23C';
-                    return '#F56C6C';
-                };
-                
-                const getHealthScoreColor = (score) => {
-                    if (score >= 90) return '#67C23A';
-                    if (score >= 70) return '#E6A23C';
-                    return '#F56C6C';
-                };
-                
-                const getHealthScoreTagType = (score) => {
-                    if (score >= 90) return 'success';
-                    if (score >= 70) return 'warning';
-                    return 'danger';
-                };
-                
-                const getHealthScoreLevel = (score) => {
-                    if (score >= 90) return '优秀';
-                    if (score >= 80) return '良好';
-                    if (score >= 70) return '一般';
-                    return '较差';
-                };
-                
-                const getLevelType = (level) => {
-                    if (level === '安全') return 'success';
-                    if (level === '一般') return 'warning';
-                    if (level === '危险') return 'danger';
-                    return '';
-                };
-                
-                const getLevelClass = (level) => {
-                    if (level === '安全') return 'status-tag-safe';
-                    if (level === '一般') return 'status-tag-warning';
-                    if (level === '危险') return 'status-tag-danger';
-                    return '';
-                };
-                
-                const refreshHealthData = () => {
-                    ElementPlus.ElMessage.success('数据已刷新');
-                };
-                
-                const filterByStatus = (status) => {
-                    listFilter.status = status;
-                    activeMenu.value = '/robot-list';
-                };
-                
-                const searchList = () => {
-                    console.log('搜索设备列表', listFilter);
-                };
-                
-                const resetListFilter = () => {
-                    listFilter.status = '';
-                    listFilter.search = '';
-                };
-                
-                const viewDeviceDetail = (row) => {
-                    selectedDevice.value = row.id;
-                    activeMenu.value = '/robot-health';
-                };
-                
-                const restartDevice = (row) => {
-                    ElementPlus.ElMessageBox.confirm(`确定要重启 ${row.name} 吗？`, '提示', {
-                        confirmButtonText: '确定',
-                        cancelButtonText: '取消',
-                        type: 'warning'
-                    }).then(() => {
-                        ElementPlus.ElMessage.success('重启指令已发送');
-                    });
-                };
-                
-                const remoteControl = (row) => {
-                    videoDeviceId.value = row.id;
-                    activeMenu.value = '/robot-video';
-                };
-                
-                const confirmAlarm = (row) => {
-                    row.status = 'processing';
-                    ElementPlus.ElMessage.success('告警已确认');
-                };
-                
-                const processAlarm = (row) => {
-                    row.status = 'processing';
-                    ElementPlus.ElMessage.success('正在处理中');
-                };
-                
-                const closeAlarm = (row) => {
-                    ElementPlus.ElMessageBox.confirm('确定要关闭这条告警吗？', '提示', {
-                        confirmButtonText: '确定',
-                        cancelButtonText: '取消',
-                        type: 'warning'
-                    }).then(() => {
-                        row.status = 'completed';
-                        ElementPlus.ElMessage.success('告警已关闭');
-                    });
-                };
-                
-                const viewTaskDetail = (row) => {
-                    ElementPlus.ElMessage.info(`查看任务：${row.name}`);
-                };
-                
-                const submitCreateTask = () => {
-                    if (!createTaskForm.name || !createTaskForm.deviceId) {
-                        ElementPlus.ElMessage.warning('请填写完整信息');
-                        return;
-                    }
-                    const device = robotDevices.value.find(d => d.id === createTaskForm.deviceId);
-                    taskList.value.unshift({
-                        id: taskList.value.length + 1,
-                        name: createTaskForm.name,
-                        deviceName: device ? device.name : '',
-                        status: 'pending',
-                        planTime: createTaskForm.planTime ? createTaskForm.planTime.toLocaleString() : '',
-                        progress: 0
-                    });
-                    showCreateTask.value = false;
-                    createTaskForm.name = '';
-                    createTaskForm.deviceId = null;
-                    createTaskForm.area = '';
-                    createTaskForm.planTime = null;
-                    ElementPlus.ElMessage.success('任务创建成功');
-                };
-                
-                const onSearch = () => {
-                    console.log('搜索', filterForm);
-                };
-                
-                const onReset = () => {
-                    filterForm.area = '';
-                    filterForm.type = '';
-                    filterForm.level = '';
-                };
-                
-                return {
-                    toggleValue,
-                    activeMenu,
-                    currentPageTitle,
-                    robotDevices,
-                    selectedDevice,
-                    currentDevice,
-                    videoDeviceId,
-                    currentVideoDevice,
-                    onlineCount,
-                    offlineCount,
-                    listFilter,
-                    filteredRobotList,
-                    listCurrentPage,
-                    listPageSize,
-                    listTotal,
-                    latestAlarms,
-                    alarmList,
-                    taskList,
-                    taskFilter,
-                    showCreateTask,
-                    createTaskForm,
-                    filterForm,
-                    tableData,
-                    currentPage,
-                    pageSize,
-                    total,
-                    getBatteryColor,
-                    getHealthScoreColor,
-                    getHealthScoreTagType,
-                    getHealthScoreLevel,
-                    getLevelType,
-                    getLevelClass,
-                    refreshHealthData,
-                    filterByStatus,
-                    searchList,
-                    resetListFilter,
-                    viewDeviceDetail,
-                    restartDevice,
-                    remoteControl,
-                    confirmAlarm,
-                    processAlarm,
-                    closeAlarm,
-                    viewTaskDetail,
-                    submitCreateTask,
-                    onSearch,
-                    onReset,
-                    RefreshRight,
-                    Plus,
-                    VideoCamera,
-                    ZoomIn,
-                    FullScreen,
-                    Camera
-                };
-            }
-        });
-        
+        const app = robotControllerModule.setupRobotModule();
         app.use(ElementPlus);
         for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
             app.component(key, component);
