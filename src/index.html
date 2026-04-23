@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>武汉公交安全管理平台</title>
     <link rel="stylesheet" href="https://unpkg.com/element-plus/dist/index.css">
-    <link rel="stylesheet" href="robot/styles/robot-common.css">
+    <link rel="stylesheet" href="../assets/styles/robot-common.css">
     <style>
         html, body, #app {
             width: 100%;
@@ -191,13 +191,13 @@
             <header class="top-header">
                 <div class="header-left">
                     <div class="logo-container">
-                        <img src="assets/images/DyQlbUUhKCq0AAAAAElFTkSuQmCC.png" class="logo-img" alt="Logo">
+                        <img src="../assets/images/DyQlbUUhKCq0AAAAAElFTkSuQmCC.png" class="logo-img" alt="Logo">
                         <span class="platform-title">武汉公交安全管理平台</span>
                     </div>
                 </div>
                 <div class="header-right">
                     <div class="user-info">
-                        <img src="assets/images/DyQlbUUhKCq0AAAAAElFTkSuQmCC.png" class="user-avatar" alt="用户头像">
+                        <img src="../assets/images/DyQlbUUhKCq0AAAAAElFTkSuQmCC.png" class="user-avatar" alt="用户头像">
                         <span class="user-name">金海星（陈xx）</span>
                     </div>
                 </div>
@@ -215,7 +215,7 @@
                     >
                         <el-sub-menu index="risk">
                             <template #title>
-                                <img src="assets/images/svg-1775883918546-6sdhlr974.svg" class="menu-icon">
+                                <img src="../assets/images/svg-1775883918546-6sdhlr974.svg" class="menu-icon">
                                 <span>风险监控中心</span>
                             </template>
                             <el-menu-item index="/dashboard">安全运营看板</el-menu-item>
@@ -225,7 +225,7 @@
                         
                         <el-sub-menu index="driver">
                             <template #title>
-                                <img src="assets/images/svg-1775883918595-dvg55ubi.svg" class="menu-icon">
+                                <img src="../assets/images/svg-1775883918595-dvg55ubi.svg" class="menu-icon">
                                 <span>驾驶员安全</span>
                             </template>
                             <el-menu-item index="/driver-safe">驾驶员安全档案</el-menu-item>
@@ -234,7 +234,7 @@
                         
                         <el-sub-menu index="vehicle">
                             <template #title>
-                                <img src="assets/images/svg-1775883918659-t4xafehq1.svg" class="menu-icon">
+                                <img src="../assets/images/svg-1775883918659-t4xafehq1.svg" class="menu-icon">
                                 <span>车辆安全</span>
                             </template>
                             <el-menu-item index="/car-safe">车辆安全档案</el-menu-item>
@@ -242,7 +242,7 @@
                         
                         <el-sub-menu index="route">
                             <template #title>
-                                <img src="assets/images/svg-1775883918699-c6qtgkolj.svg" class="menu-icon">
+                                <img src="../assets/images/svg-1775883918699-c6qtgkolj.svg" class="menu-icon">
                                 <span>线路安全</span>
                             </template>
                             <el-menu-item index="/line-safe">线路安全档案</el-menu-item>
@@ -250,7 +250,7 @@
                         
                         <el-sub-menu index="site">
                             <template #title>
-                                <img src="assets/images/svg-1775883918731-quty7ii4i.svg" class="menu-icon">
+                                <img src="../assets/images/svg-1775883918731-quty7ii4i.svg" class="menu-icon">
                                 <span>场所安全</span>
                             </template>
                             <el-menu-item index="/site-archive">场所安全档案</el-menu-item>
@@ -262,7 +262,7 @@
                         
                         <el-sub-menu index="check">
                             <template #title>
-                                <img src="assets/images/svg-1775883918751-v4nyzzzkn.svg" class="menu-icon">
+                                <img src="../assets/images/svg-1775883918751-v4nyzzzkn.svg" class="menu-icon">
                                 <span>检查核查</span>
                             </template>
                             <el-menu-item index="/check-items">检查项目</el-menu-item>
@@ -270,7 +270,7 @@
                         
                         <el-sub-menu index="emergency">
                             <template #title>
-                                <img src="assets/images/svg-1775883918770-bf5i20xgr.svg" class="menu-icon">
+                                <img src="../assets/images/svg-1775883918770-bf5i20xgr.svg" class="menu-icon">
                                 <span>应急管理</span>
                             </template>
                             <el-menu-item index="/urgent-plan">应急预案管理</el-menu-item>
@@ -278,7 +278,7 @@
                         
                         <el-sub-menu index="robot">
                             <template #title>
-                                <img src="assets/images/svg-1775883925602-68y1je8yk.svg" class="menu-icon">
+                                <img src="../assets/images/svg-1775883925602-68y1je8yk.svg" class="menu-icon">
                                 <span>机器狗巡检</span>
                             </template>
                             <el-menu-item index="/robot-health">机器狗健康状态监测</el-menu-item>
@@ -915,12 +915,13 @@
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
     <script src="https://unpkg.com/element-plus"></script>
     <script src="https://unpkg.com/@element-plus/icons-vue"></script>
-    <script src="robot/scripts/robot-data.js"></script>
-    <script src="robot/scripts/robot-utils.js"></script>
-    <script src="robot/scripts/robot-controller.js"></script>
+    <!-- 整合后的统一应用模块 -->
+    <script src="app.js"></script>
     <script>
+        // 使用整合后的控制器模块创建Vue应用
         const app = robotControllerModule.setupRobotModule();
         app.use(ElementPlus);
+        // 注册所有Element Plus图标组件
         for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
             app.component(key, component);
         }
